@@ -111,9 +111,9 @@ class Dict(dict):
             if ((k not in self) or
                 (not isinstance(self[k], dict)) or
                 (not isinstance(v, dict))):
-                self[k] = v
-            else:
                 self[k].update(v)
+            else:
+                self[k] = v
 
     def __getnewargs__(self):
         return tuple(self.items())
